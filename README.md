@@ -39,3 +39,8 @@ Rules test (3,000 computer games): `nix-shell --run "python3 test_logic.py"`.
 
 Copyright (C) 2026 carol. Licensed under the GNU Affero General Public License,
 version 3 or later (AGPL-3.0). See [LICENSE](LICENSE).
+
+## Voices
+
+The desktop app can speak with any English voice in Speech Dispatcher (such as OpenEVV and RHVoice) or
+with classic eSpeak. Choose one in the "Voice for all my apps" list. Your choice works in all the apps.

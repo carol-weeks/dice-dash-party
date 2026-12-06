@@ -2,7 +2,7 @@
 
 pkgs.python3Packages.buildPythonApplication {
   pname = "dice-dash-party";
-  version = "1.0.0";
+  version = "1.1.0";
   format = "other";
   src = ./.;
 
@@ -18,6 +18,7 @@ pkgs.python3Packages.buildPythonApplication {
 
   dontWrapGApps = true;
   installPhase = ''
+    install -Dm644 app_voices.py $out/${pkgs.python3.sitePackages}/app_voices.py
     install -Dm755 dice_dash_party.py $out/bin/dice-dash-party
     install -Dm644 dice-dash-party.desktop $out/share/applications/dice-dash-party.desktop
   '';

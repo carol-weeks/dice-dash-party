@@ -35,6 +35,8 @@ gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 from gi.repository import Gdk, GLib, Gtk  # noqa: E402
 
+import app_voices  # noqa: E402
+
 try:
     gi.require_version("Gst", "1.0")
     from gi.repository import Gst  # noqa: E402
@@ -430,7 +432,7 @@ def cpu_score(kind, level, rng):
 # Speech and sound
 # --------------------------------------------------------------------------
 class Speaker:
-    """espeak-ng voice. Messages queue up; urgent ones interrupt."""
+    """The voice chosen in app_voices. Messages queue up; urgent ones interrupt."""
 
     def __init__(self):
         self.exe = shutil.which("espeak-ng") or shutil.which("espeak")
@@ -458,8 +460,7 @@ class Speaker:
         if self.queue and not (self.proc is not None and self.proc.poll() is None):
             text = self.queue.pop(0)
             try:
-                self.proc = subprocess.Popen([self.exe, "-s", str(self.rate), "--", text],
-                                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                self.proc = app_voices.start(text, self.rate)
             except OSError:
                 self.proc = None
         return True
@@ -1499,6 +1500,8 @@ class DiceDashParty(Gtk.Window):
             cb.connect("toggled", self.on_option, key)
             opts.pack_start(cb, False, False, 0)
             self.opt_checks[key] = cb
+        opts.pack_start(app_voices.voice_row(before=self.speaker.stop, get_rate=lambda: self.speaker.rate),
+                        False, False, 0)
         srow = Gtk.Box(spacing=12)
         srow.pack_start(Gtk.Label(label="Game speed:"), False, False, 0)
         self.speed_combo = self.combo(list(SPEEDS), "Game speed", list(SPEEDS).index(
