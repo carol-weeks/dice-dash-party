@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Dice Dash Party
+GenericName=Party Board Game
+Comment=Roll dice, collect coins and stars, and play minigames. Works with screen readers.
+Exec=dice-dash-party
+Icon=applications-games
+Terminal=false
+Categories=Game;BoardGame;Accessibility;GTK;
+Keywords=party;dice;board;minigame;game;blind;accessible;
